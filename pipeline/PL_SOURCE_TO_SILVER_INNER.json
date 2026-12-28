@@ -184,7 +184,10 @@
 				"typeProperties": {
 					"jobId": "462000987924924",
 					"jobParameters": {
-						"landing_timestamp": "@variables('start_time')",
+						"landing_timestamp": {
+							"value": "@variables('start_time')",
+							"type": "Expression"
+						},
 						"table_name": {
 							"value": "@activity('Read Table Details').output.firstRow.silver_table_name",
 							"type": "Expression"
@@ -224,7 +227,7 @@
 						{
 							"type": "Query",
 							"text": {
-								"value": "UPDATE ctrl.audit_log\nset status='SUCCESS', end_time=SYSUTCDATETIME(),\nrecords_written=@{activity('bronze_to_silver_table').output.runOutput}\nWHERE adf_run_id=@{pipeline().parameters.adf_run_id} AND table_id = @{pipeline().parameters.table_id}",
+								"value": "UPDATE ctrl.audit_log\nSET status = 'SUCCESS',\n    end_time = SYSUTCDATETIME(),\n    records_written = @{int(activity('get_task_output').output.notebook_output.result)}\nWHERE adf_run_id = '@{pipeline().parameters.adf_run_id}'\n  AND table_id = @{pipeline().parameters.table_id}",
 								"type": "Expression"
 							}
 						}
@@ -286,9 +289,15 @@
 				"typeProperties": {
 					"method": "GET",
 					"headers": {
-						"Authorization": "@concat('Bearer ', activity('get_token').output.value)"
+						"Authorization": {
+							"value": "@concat('Bearer ', activity('get_token').output.value)",
+							"type": "Expression"
+						}
 					},
-					"url": "https://adb-7405613177853637.17.azuredatabricks.net/api/2.1/jobs/runs/get?run_id=@{activity('bronze_to_silver_table').output.runId}",
+					"url": {
+						"value": "https://adb-7405613177853637.17.azuredatabricks.net/api/2.1/jobs/runs/get?run_id=@{activity('bronze_to_silver_table').output.runId}",
+						"type": "Expression"
+					},
 					"connectVia": {
 						"referenceName": "AutoResolveIntegrationRuntime",
 						"type": "IntegrationRuntimeReference"
@@ -317,9 +326,15 @@
 				"typeProperties": {
 					"method": "GET",
 					"headers": {
-						"Authorization": "@concat('Bearer ', activity('get_token').output.value)"
+						"Authorization": {
+							"value": "@concat('Bearer ', activity('get_token').output.value)",
+							"type": "Expression"
+						}
 					},
-					"url": "https://adb-7405613177853637.17.azuredatabricks.net/api/2.1/jobs/runs/get-output?run_id=@{activity('get_job_run').output.tasks[0].run_id}",
+					"url": {
+						"value": "https://adb-7405613177853637.17.azuredatabricks.net/api/2.1/jobs/runs/get-output?run_id=@{activity('get_job_run').output.tasks[0].run_id}",
+						"type": "Expression"
+					},
 					"connectVia": {
 						"referenceName": "AutoResolveIntegrationRuntime",
 						"type": "IntegrationRuntimeReference"
