@@ -182,7 +182,14 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"jobId": "462000987924924"
+					"jobId": "462000987924924",
+					"jobParameters": {
+						"landing_timestamp": "@variables('start_time')",
+						"table_name": {
+							"value": "@activity('Read Table Details').output.firstRow.silver_table_name",
+							"type": "Expression"
+						}
+					}
 				},
 				"linkedServiceName": {
 					"referenceName": "LS_AzureDatabricks",
