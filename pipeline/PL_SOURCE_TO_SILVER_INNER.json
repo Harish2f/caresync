@@ -141,6 +141,7 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
+					"jobId": "718272404866911",
 					"jobParameters": {
 						"landing_timestamp": {
 							"value": "@variables('start_time')",
@@ -180,6 +181,9 @@
 					"secureInput": false
 				},
 				"userProperties": [],
+				"typeProperties": {
+					"jobId": "462000987924924"
+				},
 				"linkedServiceName": {
 					"referenceName": "LS_AzureDatabricks",
 					"type": "LinkedServiceReference"
