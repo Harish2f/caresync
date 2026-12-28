@@ -256,7 +256,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"method": "GET",
-					"url": "https://caresync-keyvault-a.vault.azure.net/secrets/adb_token?api-version=7.4",
+					"url": "https://caresync-keyvault-a.vault.azure.net/secrets/adb-token?api-version=7.4",
 					"connectVia": {
 						"referenceName": "AutoResolveIntegrationRuntime",
 						"type": "IntegrationRuntimeReference"
