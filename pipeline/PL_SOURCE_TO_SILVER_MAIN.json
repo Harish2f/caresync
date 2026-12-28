@@ -48,6 +48,7 @@
 						"value": "@activity('READ_SOURCE_TABLES_LIST').output.value",
 						"type": "Expression"
 					},
+					"isSequential": false,
 					"activities": [
 						{
 							"name": "landing to silver",
@@ -135,7 +136,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "INSERT INTO ctrl.audit_log (adf_run_id, table_id, stage, status, start_time)\nVALUES('a1',@{item().table_id}, 'SOURCE_TO_SILVER', 'IN_PROGRESS', SYSUTCDATETIME()) ",
+											"value": "UPDATE ctrl.audit_log\nset status='FAILED', end_time=SYSUTCDATETIME()\nWHERE adf_run_id=@{pipeline().parameters.adf_run_id} AND table_id = @{item().table_id}",
 											"type": "Expression"
 										}
 									}
